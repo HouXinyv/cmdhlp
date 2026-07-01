@@ -9,9 +9,9 @@ setup(
     description="Translate or explain command-line help text using DeepSeek AI",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    author="miao",
-    url="https://github.com/miao/cmdhlp",
-    license="MIT",
+    author="HouXinyv",
+    url="https://github.com/HouXinyv/cmdhlp",
+    license="AGPL-3.0",
     py_modules=["hlp", "client", "config", "prompts", "renderer", "shell_init"],
     python_requires=">=3.8",
     install_requires=[
@@ -24,7 +24,7 @@ setup(
     },
     classifiers=[
         "Programming Language :: Python :: 3",
-        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: GNU Affero General Public License v3",
         "Operating System :: OS Independent",
         "Environment :: Console",
         "Topic :: Utilities",

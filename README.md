@@ -57,4 +57,4 @@ Environment variable `DEEPSEEK_API_KEY` overrides config file.
 
 ## License
 
-MIT
+AGPL-3.0
