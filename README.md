@@ -32,11 +32,7 @@ pip install cmdhlp
 pipx install cmdhlp
 ```
 
-> 如果提示 `hlp` 不在 PATH 中，请将 Python 用户 bin 目录加入 PATH：
-> ```bash
-> echo 'export PATH="$HOME/Library/Python/3.9/bin:$PATH"' >> ~/.zshrc
-> source ~/.zshrc
-> ```
+> 如果安装后提示 `hlp` 命令不存在，请留意 `pip install` 输出中的 PATH 警告信息，将提示的目录添加到你的 shell 配置文件中（如 `~/.zshrc` 或 `~/.bashrc`）。
 
 ## 快速开始
 
