@@ -6,6 +6,7 @@ from config import load, set_value, show, reset
 from client import stream_chat
 from prompts import build_messages
 from renderer import TransLineRenderer
+from shell_init import install, uninstall
 
 
 def cmd_trans(args):
@@ -63,25 +64,51 @@ def cmd_config(args):
         print("Usage: hlp config <set|show|reset>")
 
 
+def cmd_init(args):
+    install(force=args.force)
+
+
+def cmd_uninit(args):
+    uninstall()
+
+
+EPILOG = """
+examples:
+  hlp config set api_key sk-xxx   Set API key
+  nvm --help | hlp trans          Translate help text
+  nvm --help | hlp expl           Explain help text
+  hlp init                        Register shortcuts (TT, EE)
+
+shortcuts (after hlp init):
+  <command> | TT                  Same as: <command> | hlp trans
+  <command> | EE                  Same as: <command> | hlp expl
+"""
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="hlp",
-        description="Translate or explain command-line help text using AI",
+        description="Translate or explain command-line help text using AI (powered by DeepSeek)",
+        epilog=EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     sub = parser.add_subparsers(dest="command")
 
-    sub.add_parser("trans", help="Translate help text (stdin) to Chinese with bilingual comparison")
-    sub.add_parser("expl", help="Explain help text (stdin) in Chinese")
+    sub.add_parser("trans", help="Translate piped help text to Chinese")
+    sub.add_parser("expl", help="Explain piped help text in Chinese")
 
-    config_parser = sub.add_parser("config", help="Manage configuration")
+    config_parser = sub.add_parser("config", help="Manage configuration (api_key, model, base_url)")
     config_sub = config_parser.add_subparsers(dest="config_action")
-
     set_parser = config_sub.add_parser("set", help="Set a config value")
     set_parser.add_argument("key", nargs="?", help="Config key (api_key, model, base_url)")
     set_parser.add_argument("value", nargs="?", help="Config value")
-
     config_sub.add_parser("show", help="Show current config")
     config_sub.add_parser("reset", help="Reset config to defaults")
+
+    init_parser = sub.add_parser("init", help="Register shell shortcuts (TT, EE) to your shell rc file")
+    init_parser.add_argument("--force", action="store_true", help="Overwrite existing shortcuts")
+
+    sub.add_parser("uninit", help="Remove shell shortcuts from your shell rc file")
 
     args = parser.parse_args()
 
@@ -91,6 +118,10 @@ def main():
         cmd_expl(args)
     elif args.command == "config":
         cmd_config(args)
+    elif args.command == "init":
+        cmd_init(args)
+    elif args.command == "uninit":
+        cmd_uninit(args)
     else:
         parser.print_help()
 
